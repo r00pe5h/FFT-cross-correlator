@@ -83,7 +83,6 @@ module tb_fft_cc;
                 if (res_re[i] > peak_val) begin peak_val=res_re[i]; peak_idx=i; end
             $display(" expected circular-conv peak idx=%0d  ref_val=%0d", exp_idx, conv[exp_idx]);
             $display(" DUT peak idx=%0d  DUT_val=%0d", peak_idx, peak_val);
-            // sanity: scaled ref should be proportional; just check location match
             $display(" Result: %0s", (peak_idx==exp_idx) ? "PASS(location)" : "FAIL(location)");
         end
     endtask
@@ -96,7 +95,7 @@ module tb_fft_cc;
         for (i=0;i<N;i=i+1) begin A[i]=0; B[i]=0; end
         A[50]=255; A[51]=255;
         B[60]=255; B[61]=255;
-        run_test("TC1: two 255 pulses", 111); // circular conv peak at 50+61=111 or 51+60=111
+        run_test("TC1: two 255 pulses", 111);
 
         for (i=0;i<N;i=i+1) begin A[i]=0; B[i]=0; end
         A[10]=200; B[20]=200;
