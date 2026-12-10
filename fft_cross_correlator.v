@@ -92,7 +92,7 @@ module fft_cross_correlator #(
     wire [7:0] le2     = 8'd1 << le2_log;
     wire [7:0] i_idx    = bfy_cnt & (le2 - 8'd1);
     wire [7:0] blk      = bfy_cnt >> le2_log;
-    wire [3:0] le2_log_p1 = {1'b0, le2_log} + 4'd1;   // 1..8, needs 4 bits
+    wire [3:0] le2_log_p1 = {1'b0, le2_log} + 4'd1; 
     wire [8:0] j_base   = blk << le2_log_p1;
     wire [8:0] idx1     = j_base + i_idx;
     wire [8:0] idx2     = idx1 + le2;
@@ -189,8 +189,8 @@ module fft_cross_correlator #(
                 if (clr_idx == NFFT-1) begin
                     stage_no   <= 3'd0;
                     bfy_cnt    <= 8'd0;
-                    active_buf <= 1'b0;   // target buf_a
-                    dit_mode   <= 1'b0;   // forward FFT
+                    active_buf <= 1'b0;   
+                    dit_mode   <= 1'b0;  
                     state      <= S_FFTA;
                 end else begin
                     clr_idx <= clr_idx + 9'd1;
